@@ -1,0 +1,59 @@
+<div class="meteo-dashboard">
+  
+  <div class="main-panel">
+    <h2 class="city-name">{{ meteo().name }}, {{ meteo().sys.country }}</h2>
+    <p class="date-time">{{ heureLocale() | date:'EEEE d MMMM yyyy • HH:mm':'UTC' }}</p>
+    <button class="btn-favori" (click)="ajouterFavori()">
+        <i class="fa-regular fa-star"></i>
+    </button>
+    @if (messageVisible()) {
+        <div class="toast-message">
+            ⭐ City added to favorites
+        </div>
+    }
+    
+    <div class="temp-principal-box">
+      <img [src]="'https://openweathermap.org/img/wn/' + meteo().weather[0].icon + '@4x.png'" alt="Icône météo" class="weather-icon-big">
+      <span class="temperature-big">{{ meteo().main.temp | temperature }}</span>
+    </div>
+    <p class="description">{{ meteo().weather[0].description }}</p>
+  </div>
+
+  <div class="details-grid">
+    
+    <div class="detail-card">
+      <div class="detail-icon"><i class="fas fa-temperature-half"></i></div>
+      <div class="detail-info">
+        <span class="detail-label">Feels like </span>
+        <span class="detail-value">{{ meteo().main.feels_like | temperature}}</span>
+      </div>
+    </div>
+
+    <div class="detail-card">
+      <div class="detail-icon"><i class="fas fa-droplet"></i></div>
+      <div class="detail-info">
+        <span class="detail-label">Humidity</span>
+        <span class="detail-value">{{ meteo().main.humidity }} %</span>
+      </div>
+    </div>
+
+    <div class="detail-card">
+      <div class="detail-icon"><i class="fas fa-wind"></i></div>
+      <div class="detail-info">
+        <span class="detail-label">Wind</span>
+        <span class="detail-value">{{ meteo().wind.speed }} m/s</span>
+      </div>
+    </div>
+
+    <div class="detail-card">
+      <div class="detail-icon"><i class="fas fa-cloud-rain"></i></div>
+      <div class="detail-info">
+        <span class="detail-label">Rain (1h)</span>
+        <span class="detail-value">{{ meteo().rain?.['1h'] || 0 }} mm</span>
+      </div>
+    </div>
+
+    
+
+  </div>
+</div>

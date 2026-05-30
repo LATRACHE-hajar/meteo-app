@@ -1,0 +1,265 @@
+.comparateur-page {
+  padding: 40px;
+  max-width: 1400px;
+  margin: auto;
+}
+
+.comparateur-page h1 {
+  color: white;
+  margin-bottom: 30px;
+  font-size: 2.5rem;
+}
+
+.search-row {
+  display: flex;
+  gap: 20px;
+  align-items: center;
+  margin-bottom: 30px;
+}
+
+.search-row input {
+  flex: 1;
+  padding: 16px 20px;
+  border: none;
+  border-radius: 20px;
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(20px);
+  color: white;
+  font-size: 1rem;
+  outline: none;
+}
+
+.search-row input::placeholder {
+  color: rgba(255,255,255,0.6);
+}
+
+.search-row button {
+  padding: 16px 25px;
+  border: none;
+  border-radius: 40px;
+  background: white;
+  color: #4f46e5;
+  font-weight: 600;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.search-row button:hover {
+  transform: translateY(-3px);
+}
+
+.vs {
+  width: 60px;
+  height: 60px;
+  border-radius: 50%;
+  background: #0ea5e9;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  font-weight: 700;
+  color: white;
+}
+
+.compare-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 30px;
+}
+
+.weather-card {
+  overflow: hidden;
+  border-radius: 35px;
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(20px);
+  box-shadow: 0 10px 40px rgba(0,0,0,0.15);
+}
+
+.top {
+  padding: 30px;
+  display: flex;
+  justify-content: space-between;
+
+  align-items: center;
+
+  color: white;
+}
+
+/* Carte 1 : Effet verre légèrement lumineux */
+.blue .top {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.2),
+    rgba(255, 255, 255, 0.05)
+  );
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2); /* Ligne de séparation très fine et élégante */
+}
+
+/* Carte 2 : Effet verre légèrement plus sombre pour différencier les deux villes */
+.purple .top {
+  background: linear-gradient(
+    135deg,
+    rgba(255, 255, 255, 0.1),
+    rgba(0, 0, 0, 0.05)
+  );
+  border-bottom: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+.top h2 {
+
+  margin: 0;
+
+  font-size: 2rem;
+}
+
+.top p {
+
+  opacity: 0.8;
+}
+
+.top img {
+
+  width: 100px;
+}
+
+.bottom {
+
+  padding: 30px;
+
+  display: flex;
+
+  justify-content: space-between;
+
+  align-items: center;
+
+  color: white;
+}
+
+.bottom h1 {
+
+  font-size: 5rem;
+
+  margin: 0;
+}
+
+.bottom span {
+
+  text-transform: capitalize;
+
+  opacity: 0.8;
+}
+
+.details {
+
+  display: flex;
+
+  flex-direction: column;
+
+  gap: 15px;
+}
+
+.details p {
+
+  margin: 0;
+}
+
+@media(max-width: 900px) {
+
+  .compare-grid {
+
+    grid-template-columns: 1fr;
+  }
+
+  .search-row {
+
+    flex-direction: column;
+  }
+}
+
+.input-wrapper {
+    position: relative !important;
+  flex: 1;
+  display: flex;
+}
+
+.input-wrapper input {
+  width: 100%;
+  padding-right: 40px !important; 
+}
+
+.suggestions-list {
+
+  position: absolute;
+
+  top: 110%;
+
+  left: 0;
+
+  width: 100%;
+
+  background: rgba(15,23,42,0.95);
+
+  backdrop-filter: blur(20px);
+
+  border-radius: 20px;
+
+  overflow: hidden;
+
+  list-style: none;
+
+  padding: 0;
+
+  margin: 0;
+
+  z-index: 100;
+}
+
+.suggestions-list li {
+
+  padding: 14px 18px;
+
+  cursor: pointer;
+
+  transition: 0.3s;
+
+  color: white;
+}
+
+.suggestions-list li:hover {
+
+  background: rgba(255,255,255,0.1);
+}
+
+/* S'assurer que le texte ne passe pas sous la croix quand le nom de la ville est long */
+.search-row input {
+  padding-right: 45px; /* On ajoute de l'espace à droite à l'intérieur du champ */
+}
+
+.clear-btn {
+  position: absolute !important;
+  right: 15px !important;
+  top: 50% !important;
+  transform: translateY(-50%) !important;
+  
+  background: transparent !important; /* Force le fond transparent */
+  border: none !important;
+  box-shadow: none !important;        /* Enlève l'ombre si elle existe */
+  
+  color: rgba(255, 255, 255, 0.7) !important;
+  font-size: 18px !important;         /* Taille de la croix */
+  
+  width: auto !important;             /* Annule la largeur du cercle */
+  height: auto !important;            /* Annule la hauteur du cercle */
+  padding: 5px !important;
+  margin: 0 !important;
+  
+  display: flex !important;
+  align-items: center !important;
+  justify-content: center !important;
+  
+  cursor: pointer !important;
+  z-index: 10 !important;
+}
+
+.clear-btn:hover {
+  color: white !important;
+}

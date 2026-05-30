@@ -1,0 +1,27 @@
+<div class="recherche-container">
+  
+  <div class="input-wrapper">
+    <input 
+      type="text" 
+      [(ngModel)]="ville" 
+      (ngModelChange)="chercherSuggestions()" 
+      (keyup.enter)="lancerRecherche()"
+      placeholder="Search for a city..."
+    >
+
+    @if (suggestions().length > 0) {
+      <ul class="suggestions-list">
+        @for (sugg of suggestions(); track sugg.lat) {
+          <li (click)="selectionnerVille(sugg)">
+            📍 {{ sugg.name }}, {{ sugg.country }}
+          </li>
+        }
+      </ul>
+    }
+  </div>
+  
+  <button (click)="lancerRecherche()">Search</button>
+  <button class="btn-geoloc" (click)="geolocDemandee.emit()" title="Me localiser">
+    <i class="fas fa-map-marker-alt"></i> My Location
+  </button>
+</div>

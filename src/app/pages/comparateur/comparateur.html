@@ -1,0 +1,173 @@
+<div class="comparateur-page">
+  <h1>🌍 Weather Comparator</h1>
+  
+  <div class="search-row">
+    <div class="input-wrapper">
+      <input
+        type="text"
+        [(ngModel)]="ville1"
+        (ngModelChange)="chercherSuggestions(ville1, 1)"
+        placeholder="Ville 1"
+      >
+      @if (ville1) {
+        <button class="clear-btn" (click)="ville1 = ''">
+          ✕
+        </button>
+      }
+
+      @if (suggestions1().length > 0) {
+        <ul class="suggestions-list">
+          @for (ville of suggestions1(); track ville.lat) {
+            <li (click)="selectionnerVille(ville.name, 1)">
+               {{ ville.name }}, {{ ville.country }}
+            </li>
+          }
+        </ul>
+      }
+    </div>
+
+    <div class="vs">VS</div>
+
+    <div class="input-wrapper">
+      <input
+        type="text"
+        [(ngModel)]="ville2"
+        (ngModelChange)="chercherSuggestions(ville2, 2)"
+        placeholder="Ville 2"
+      >
+      @if (ville2) {
+        <button class="clear-btn" (click)="ville2 = ''">
+          ✕
+        </button>
+      }
+
+      @if (suggestions2().length > 0) {
+        <ul class="suggestions-list">
+          @for (ville of suggestions2(); track ville.lat) {
+            <li (click)="selectionnerVille(ville.name, 2)">
+               {{ ville.name }}, {{ ville.country }}
+            </li>
+          }
+        </ul>
+      }
+    </div>
+
+    <button (click)="comparer()">
+      Compare
+    </button>
+  </div>
+
+  @if (meteo1() && meteo2()) {
+    <div class="compare-grid">
+
+      <div class="weather-card blue">
+        <div class="top">
+          <div>
+            <h2>{{ meteo1().name }}</h2>
+            <p>{{ meteo1().sys.country }}</p>
+          </div>
+          <img [src]="'https://openweathermap.org/img/wn/' + meteo1().weather[0].icon + '@2x.png'">
+        </div>
+
+        <div class="bottom">
+          <div>
+            <h1>
+              {{ meteo1().main.temp | temperature }}
+              <span style="font-size: 1.5rem; opacity: 0.7;">
+                {{ meteo1().main.temp | difference:meteo2().main.temp:'°' }}
+              </span>
+            </h1>
+            <span>{{ meteo1().weather[0].description }}</span>
+          </div>
+
+          <div class="details">
+            <p>
+              Feels like:
+              <strong>
+                {{ meteo1().main.feels_like | temperature }}
+                <span style="font-size: 0.85em; opacity: 0.8; margin-left: 5px;">
+                  {{ meteo1().main.feels_like | difference:meteo2().main.feels_like:'°' }}
+                </span>
+              </strong>
+            </p>
+
+            <p>
+              Humidity :
+              <strong>
+                {{ meteo1().main.humidity }}%
+                <span style="font-size: 0.85em; opacity: 0.8; margin-left: 5px;">
+                  {{ meteo1().main.humidity | difference:meteo2().main.humidity:'%' }}
+                </span>
+              </strong>
+            </p>
+
+            <p>
+              Wind :
+              <strong>
+                {{ meteo1().wind.speed }} m/s
+                <span style="font-size: 0.85em; opacity: 0.8; margin-left: 5px;">
+                  {{ meteo1().wind.speed | difference:meteo2().wind.speed:' m/s' }}
+                </span>
+              </strong>
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="weather-card purple">
+        <div class="top">
+          <div>
+            <h2>{{ meteo2().name }}</h2>
+            <p>{{ meteo2().sys.country }}</p>
+          </div>
+          <img [src]="'https://openweathermap.org/img/wn/' + meteo2().weather[0].icon + '@2x.png'">
+        </div>
+
+        <div class="bottom">
+          <div>
+            <h1>
+              {{ meteo2().main.temp | temperature }}
+              <span style="font-size: 1.5rem; opacity: 0.7;">
+                {{ meteo2().main.temp | difference:meteo1().main.temp:'°' }}
+              </span>
+            </h1>
+            <span>{{ meteo2().weather[0].description }}</span>
+          </div>
+
+          <div class="details">
+            <p>
+              Feels like :
+              <strong>
+                {{ meteo2().main.feels_like | temperature }}
+                <span style="font-size: 0.85em; opacity: 0.8; margin-left: 5px;">
+                  {{ meteo2().main.feels_like | difference:meteo1().main.feels_like:'°' }}
+                </span>
+              </strong>
+            </p>
+
+            <p>
+              Humidity :
+              <strong>
+                {{ meteo2().main.humidity }}%
+                <span style="font-size: 0.85em; opacity: 0.8; margin-left: 5px;">
+                  {{ meteo2().main.humidity | difference:meteo1().main.humidity:'%' }}
+                </span>
+              </strong>
+            </p>
+
+            <p>
+              Wind :
+              <strong>
+                {{ meteo2().wind.speed }} m/s
+                <span style="font-size: 0.85em; opacity: 0.8; margin-left: 5px;">
+                  {{ meteo2().wind.speed | difference:meteo1().wind.speed:' m/s' }}
+                </span>
+              </strong>
+            </p>
+          </div>
+        </div>
+      </div>
+
+    </div>
+  }
+</div>

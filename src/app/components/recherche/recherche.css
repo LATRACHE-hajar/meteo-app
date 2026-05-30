@@ -1,0 +1,70 @@
+.recherche-container {
+  display: flex;
+  gap: 15px;
+  align-items: center;
+}
+
+.input-wrapper {
+  position: relative;
+}
+
+input {
+  width: 320px;
+  padding: 15px 20px;
+  border-radius: 20px;
+  border: none;
+  outline: none;
+  background: rgba(255,255,255,0.15);
+  color: white;
+  font-size: 1rem;
+  backdrop-filter: blur(20px);
+}
+
+input::placeholder {
+  color: rgba(255,255,255,0.7);
+}
+
+button {
+  border: none;
+  padding: 15px 20px;
+  border-radius: 20px;
+  cursor: pointer;
+  font-weight: 600;
+  transition: 0.3s;
+}
+
+button:hover {
+  transform: translateY(-3px);
+}
+
+.recherche-container button:first-of-type {
+  background: white;
+  color: #4f46e5;
+}
+
+.btn-geoloc {
+  background: rgba(255,255,255,0.15);
+  color: white;
+}
+
+.suggestions-list {
+  position: absolute;
+  width: 100%;
+  margin-top: 10px;
+  background: rgba(74, 92, 135, 0.95);
+  border-radius: 20px;
+  overflow: hidden;
+  padding: 0;
+  list-style: none;
+  z-index: 999;
+}
+
+.suggestions-list li {
+  padding: 15px;
+  cursor: pointer;
+  transition: 0.3s;
+}
+
+.suggestions-list li:hover {
+  background: rgba(255,255,255,0.1);
+}

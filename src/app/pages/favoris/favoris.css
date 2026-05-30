@@ -1,0 +1,98 @@
+.favoris-page {
+  padding: 20px;
+  max-width: 1300px;
+  margin: auto;
+}
+
+.favoris-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 40px;
+}
+
+.favoris-header h1 {
+  margin: 0;
+  font-size: 2.0rem;
+  color: white;
+}
+
+.favoris-header p {
+  color: rgba(255,255,255,0.7);
+}
+
+.count {
+  background: rgba(255,255,255,0.1);
+  padding: 12px 20px;
+  border-radius: 20px;
+  backdrop-filter: blur(20px);
+}
+
+.favoris-grid {
+  display: flex;
+  flex-direction: column;
+  gap: 20px;
+}
+
+.ville-card {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 20px;
+  border-radius: 25px;
+  background: rgba(255,255,255,0.12);
+  backdrop-filter: blur(20px);
+  transition: 0.3s;
+}
+
+.ville-card:hover {
+  transform: translateY(-5px);
+  background: rgba(255,255,255,0.18);
+}
+
+.ville-left {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.ville-left img {
+  width: 70px;
+}
+
+.ville-left h2 {
+  margin: 0;
+}
+
+.ville-left p {
+  margin-top: 5px;
+  color: rgba(255,255,255,0.7);
+  text-transform: capitalize;
+}
+
+.ville-right {
+  display: flex;
+  align-items: center;
+  gap: 20px;
+}
+
+.ville-right h1 {
+  font-size: 3rem;
+  margin: 0;
+}
+
+.ville-right button {
+  width: 45px;
+  height: 45px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(255,255,255,0.1);
+  color: white;
+  cursor: pointer;
+  font-size: 1rem;
+  transition: 0.3s;
+}
+
+.ville-right button:hover {
+  background: #ef4444;
+}

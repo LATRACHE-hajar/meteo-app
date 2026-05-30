@@ -1,0 +1,46 @@
+<div class="favoris-page">
+
+  <div class="favoris-header">
+    <div>
+      <h1>My Favorite Cities</h1>
+      <p>Track the weather of your favorite places</p>
+    </div>
+    <span class="count">
+      {{ villesFavorites().length }} favorites
+    </span>
+  </div>
+
+  @if (enChargement()) {
+    <p style="color: white; opacity: 0.7;">Refreshing weather data...</p>
+  } @else {
+    <div class="favoris-grid">
+      @for (ville of villesFavorites(); track ville.name) {
+        
+        <div class="ville-card" (click)="voirDetails(ville.name)" style="cursor: pointer;">
+          
+          <div class="ville-left">
+            <img [src]="'https://openweathermap.org/img/wn/' + ville.weather[0].icon + '@2x.png'">
+            
+            <div>
+              <h2>
+                {{ ville.name }}
+                <span style="font-size: 0.9rem; font-weight: 400; opacity: 0.7; margin-left: 10px;">
+                  <i class="far fa-clock"></i> {{ ville.heureLocale | date:'HH:mm':'UTC' }}
+                </span>
+              </h2>
+              <p>{{ ville.weather[0].description }}</p>
+            </div>
+          </div>
+
+          <div class="ville-right">
+            <h1>{{ ville.main.temp | temperature }}</h1>
+            <button (click)="supprimer(ville.name, $event)">✕</button>
+          </div>
+          
+        </div>
+
+      }
+    </div>
+  }
+
+</div>

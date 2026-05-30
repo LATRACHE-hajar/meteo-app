@@ -1,0 +1,36 @@
+<div class="accueil-wrapper">
+  
+  <header class="dashboard-header">
+    <div class="header-titre">
+      
+      <p class="sous-titre">Real-time weather and forecasts</p>
+    </div>
+    
+    <div class="header-recherche">
+      <app-recherche 
+        (villeSoumise)="rechercherMeteo($event)"
+        (coordonneesSoumises)="rechercherParCoordonnees($event)" (geolocDemandee)="utiliserGeolocalisation()">
+      </app-recherche>
+    </div>
+  </header>
+
+  @if (donneesMeteo()) {
+    <div class="dashboard-grid">
+      
+      <section class="current-weather-section">
+        <app-meteo-card [meteo]="donneesMeteo()"></app-meteo-card>
+      </section>
+      
+      <section class="forecast-section">
+        <app-forecast-panel [coordonnees]="donneesMeteo().coord"></app-forecast-panel>
+      </section>
+
+    </div>
+  } @else {
+    <div class="loading-state">
+      <div class="spinner"></div>
+      <p>Fetching weather data...</p>
+    </div>
+  }
+
+</div>

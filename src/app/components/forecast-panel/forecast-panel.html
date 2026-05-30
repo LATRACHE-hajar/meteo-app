@@ -1,0 +1,28 @@
+<div class="forecast-container">
+  <h3>5-DAY FORECAST</h3>
+
+  <div class="forecast-cards">
+  @for (jour of previsions5Jours(); track jour.date) {
+    <div class="card">
+  <p class="jour">{{ jour.date | date:'EEE' }}</p>
+
+  <img 
+    [src]="'https://openweathermap.org/img/wn/' + jour.icon + '@2x.png'" 
+    alt="Météo" 
+    class="forecast-icon"
+    style="width: 50px; height: 50px; margin: 10px 0;">
+
+  <div class="temp">
+    <span>H:</span>
+    <strong >{{ jour.temp_max | temperature }}</strong><br>
+    <span>L:</span>
+    <strong>{{ jour.temp_min | temperature}}</strong>
+  </div>
+</div>
+  }
+</div>
+
+  <div class="chart-container">
+    <canvas id="canvasPrevisions"></canvas>
+  </div>
+</div>

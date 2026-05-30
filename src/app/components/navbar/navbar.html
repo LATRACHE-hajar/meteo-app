@@ -1,0 +1,13 @@
+<nav class="navbar">
+  <div class="logo">MétéoCity</div>
+  <ul>
+    <li><a routerLink="/" routerLinkActive="active" [routerLinkActiveOptions]="{exact: true}">Home</a></li>
+    <li><a routerLink="/favoris" routerLinkActive="active">Favorites</a></li>
+    <li><a routerLink="/comparer" routerLinkActive="active">Compare</a></li>
+    <li>
+      <button class="unit-toggle" (click)="prefs.basculerUnite()">
+        °{{ prefs.unite() }}
+      </button>
+    </li>
+  </ul>
+</nav>
