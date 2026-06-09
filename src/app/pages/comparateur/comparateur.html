@@ -1,5 +1,5 @@
 <div class="comparateur-page">
-  <h1>🌍 Weather Comparator</h1>
+  <h1>🌍 Comparateur Météo</h1>
   
   <div class="search-row">
     <div class="input-wrapper">
@@ -10,9 +10,7 @@
         placeholder="Ville 1"
       >
       @if (ville1) {
-        <button class="clear-btn" (click)="ville1 = ''">
-          ✕
-        </button>
+        <button class="clear-btn" (click)="ville1 = ''">✕</button>
       }
 
       @if (suggestions1().length > 0) {
@@ -36,9 +34,7 @@
         placeholder="Ville 2"
       >
       @if (ville2) {
-        <button class="clear-btn" (click)="ville2 = ''">
-          ✕
-        </button>
+        <button class="clear-btn" (click)="ville2 = ''">✕</button>
       }
 
       @if (suggestions2().length > 0) {
@@ -52,9 +48,7 @@
       }
     </div>
 
-    <button (click)="comparer()">
-      Compare
-    </button>
+    <button (click)="comparer()">Comparer</button>
   </div>
 
   @if (meteo1() && meteo2()) {
@@ -66,7 +60,7 @@
             <h2>{{ meteo1().name }}</h2>
             <p>{{ meteo1().sys.country }}</p>
           </div>
-          <img [src]="'https://openweathermap.org/img/wn/' + meteo1().weather[0].icon + '@2x.png'">
+          <img [src]="'https://openweathermap.org/img/wn/' + meteo1().weather[0].icon + '@2x.png'" alt="Icône Météo">
         </div>
 
         <div class="bottom">
@@ -81,35 +75,9 @@
           </div>
 
           <div class="details">
-            <p>
-              Feels like:
-              <strong>
-                {{ meteo1().main.feels_like | temperature }}
-                <span style="font-size: 0.85em; opacity: 0.8; margin-left: 5px;">
-                  {{ meteo1().main.feels_like | difference:meteo2().main.feels_like:'°' }}
-                </span>
-              </strong>
-            </p>
-
-            <p>
-              Humidity :
-              <strong>
-                {{ meteo1().main.humidity }}%
-                <span style="font-size: 0.85em; opacity: 0.8; margin-left: 5px;">
-                  {{ meteo1().main.humidity | difference:meteo2().main.humidity:'%' }}
-                </span>
-              </strong>
-            </p>
-
-            <p>
-              Wind :
-              <strong>
-                {{ meteo1().wind.speed }} m/s
-                <span style="font-size: 0.85em; opacity: 0.8; margin-left: 5px;">
-                  {{ meteo1().wind.speed | difference:meteo2().wind.speed:' m/s' }}
-                </span>
-              </strong>
-            </p>
+            <p>Ressenti : <strong>{{ meteo1().main.feels_like | temperature }} <span style="font-size: 0.85em; opacity: 0.8; margin-left: 5px;">{{ meteo1().main.feels_like | difference:meteo2().main.feels_like:'°' }}</span></strong></p>
+            <p>Humidité : <strong>{{ meteo1().main.humidity }}% <span style="font-size: 0.85em; opacity: 0.8; margin-left: 5px;">{{ meteo1().main.humidity | difference:meteo2().main.humidity:'%' }}</span></strong></p>
+            <p>Vent : <strong>{{ meteo1().wind.speed }} m/s <span style="font-size: 0.85em; opacity: 0.8; margin-left: 5px;">{{ meteo1().wind.speed | difference:meteo2().wind.speed:' m/s' }}</span></strong></p>
           </div>
         </div>
       </div>
@@ -120,7 +88,7 @@
             <h2>{{ meteo2().name }}</h2>
             <p>{{ meteo2().sys.country }}</p>
           </div>
-          <img [src]="'https://openweathermap.org/img/wn/' + meteo2().weather[0].icon + '@2x.png'">
+          <img [src]="'https://openweathermap.org/img/wn/' + meteo2().weather[0].icon + '@2x.png'" alt="Icône Météo">
         </div>
 
         <div class="bottom">
@@ -135,35 +103,9 @@
           </div>
 
           <div class="details">
-            <p>
-              Feels like :
-              <strong>
-                {{ meteo2().main.feels_like | temperature }}
-                <span style="font-size: 0.85em; opacity: 0.8; margin-left: 5px;">
-                  {{ meteo2().main.feels_like | difference:meteo1().main.feels_like:'°' }}
-                </span>
-              </strong>
-            </p>
-
-            <p>
-              Humidity :
-              <strong>
-                {{ meteo2().main.humidity }}%
-                <span style="font-size: 0.85em; opacity: 0.8; margin-left: 5px;">
-                  {{ meteo2().main.humidity | difference:meteo1().main.humidity:'%' }}
-                </span>
-              </strong>
-            </p>
-
-            <p>
-              Wind :
-              <strong>
-                {{ meteo2().wind.speed }} m/s
-                <span style="font-size: 0.85em; opacity: 0.8; margin-left: 5px;">
-                  {{ meteo2().wind.speed | difference:meteo1().wind.speed:' m/s' }}
-                </span>
-              </strong>
-            </p>
+            <p>Ressenti : <strong>{{ meteo2().main.feels_like | temperature }} <span style="font-size: 0.85em; opacity: 0.8; margin-left: 5px;">{{ meteo2().main.feels_like | difference:meteo1().main.feels_like:'°' }}</span></strong></p>
+            <p>Humidité : <strong>{{ meteo2().main.humidity }}% <span style="font-size: 0.85em; opacity: 0.8; margin-left: 5px;">{{ meteo2().main.humidity | difference:meteo1().main.humidity:'%' }}</span></strong></p>
+            <p>Vent : <strong>{{ meteo2().wind.speed }} m/s <span style="font-size: 0.85em; opacity: 0.8; margin-left: 5px;">{{ meteo2().wind.speed | difference:meteo1().wind.speed:' m/s' }}</span></strong></p>
           </div>
         </div>
       </div>

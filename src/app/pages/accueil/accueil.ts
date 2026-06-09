@@ -33,7 +33,7 @@ export class Accueil implements OnInit {
         this.rechercherMeteo(villeDepuisFavoris);
       } else {
         // S'il n'y a rien dans l'URL, on charge la ville par défaut
-        this.rechercherMeteo('Casablanca'); 
+        this.utiliserGeolocalisation();
       }
     });
   }
@@ -92,8 +92,8 @@ export class Accueil implements OnInit {
         // Si l'utilisateur refuse ou s'il y a une erreur :
         (erreur) => {
           console.warn('Géolocalisation refusée ou indisponible.', erreur);
-          alert('Impossible de vous localiser. Affichage par défaut.');
-          this.utiliserGeolocalisation();
+          alert('Erreur de detection de geolocalisation');
+          this.rechercherMeteo('Casablanca');
         }
       );
     } else {

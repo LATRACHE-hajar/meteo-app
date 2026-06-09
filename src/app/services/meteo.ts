@@ -1,6 +1,6 @@
 import { Injectable } from '@angular/core';
 import { HttpClient } from '@angular/common/http';
-import { Observable,from } from 'rxjs';
+import { Observable, from } from 'rxjs';
 import { map } from 'rxjs/operators';
 
 @Injectable({
@@ -11,53 +11,46 @@ export class MeteoService {
 
   constructor(private http: HttpClient) { }
 
+  // 1. Météo actuelle par nom de ville
   getMeteoActuelle(ville: string): Observable<any> {
-    const url = `${this.BASE_URL}/weather?q=${ville}&units=metric&lang=en`;
+    const url = `${this.BASE_URL}/weather?q=${ville}&units=metric&lang=fr`;
     return this.http.get(url);
   }
 
+  // 2. Prévisions (5 jours) par nom de ville
   getPrevisions(ville: string): Observable<any> {
-    const url = `${this.BASE_URL}/forecast?q=${ville}&units=metric&lang=en`;
+    const url = `${this.BASE_URL}/forecast?q=${ville}&units=metric&lang=fr`;
     return this.http.get(url);
   }
-  /*
-  getSuggestionsVilles(requete: string): Observable<any> {
-    // API de géocodage d'OpenWeatherMap
-    const url = `http://api.openweathermap.org/geo/1.0/direct?q=${requete}&limit=10`;
-    return this.http.get(url);
-  }
-    */
 
+  // 3. Météo actuelle par coordonnées GPS (utilisé pour la géolocalisation)
+  getMeteoParCoordonnees(lat: number, lon: number): Observable<any> {
+    const url = `${this.BASE_URL}/weather?lat=${lat}&lon=${lon}&units=metric&lang=fr`;
+    return this.http.get(url);
+  }
+
+  // 4. Prévisions (5 jours) par coordonnées GPS
+  getPrevisionsParCoordonnees(lat: number, lon: number): Observable<any> {
+    const url = `${this.BASE_URL}/forecast?lat=${lat}&lon=${lon}&units=metric&lang=fr`;
+    return this.http.get(url);
+  }
+
+  // 5. Suggestions de villes (Barre de recherche auto-complétion)
   getSuggestionsVilles(requete: string): Observable<any> {
-    // URL de l'API cartographique gratuite OpenStreetMap
+    // API cartographique gratuite OpenStreetMap
     const url = `https://nominatim.openstreetmap.org/search?format=json&q=${requete}&limit=10`;
 
-    // 1. On utilise fetch() pour appeler l'API sans déclencher l'intercepteur OpenWeather
-    // 2. from() convertit la promesse en Observable (pour rester compatible avec ton code)
+    // Utilisation de fetch() pour ne pas déclencher l'intercepteur OpenWeather
     return from(fetch(url).then(res => res.json())).pipe(
       map((donnees: any[]) => {
-        // 3. On "maquille" les données d'OpenStreetMap pour qu'elles aient
-        // exactement la même structure que celles d'OpenWeatherMap !
+        // Transformation des données d'OpenStreetMap vers le format attendu
         return donnees.map(lieu => ({
-          name: lieu.name || lieu.display_name.split(',')[0], // Nom du quartier
-          country: lieu.display_name.split(',').pop(), // Le pays est souvent à la fin
+          name: lieu.name || lieu.display_name.split(',')[0], 
+          country: lieu.display_name.split(',').pop()?.trim(), // trim() enlève les espaces en trop
           lat: parseFloat(lieu.lat),
           lon: parseFloat(lieu.lon)
         }));
       })
     );
   }
-
-  //pour recuperer la meteo par coordonnees GPS
-  getMeteoParCoordonnees(lat: number, lon: number): Observable<any> {
-    const url = `${this.BASE_URL}/weather?lat=${lat}&lon=${lon}&units=metric&lang=en`;
-    return this.http.get(url);
-  }
-
-  // Pour récupérer les PREVISIONS (5 jours) par coordonnées GPS
-  getPrevisionsParCoordonnees(lat: number, lon: number): Observable<any> {
-    const url = `${this.BASE_URL}/forecast?lat=${lat}&lon=${lon}&units=metric&lang=en`;
-    return this.http.get(url);
-  }
-
 }
